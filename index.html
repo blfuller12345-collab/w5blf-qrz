@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W5BLF Real Time 2M Propagation</title>
+<style>
+  body { margin:0; background:#0e1116; color:#9fb0c4; font-family:Segoe UI, Arial, sans-serif; text-align:center; }
+  img { width:100%; max-width:1600px; height:auto; display:block; margin:0 auto; }
+  p { font-size:13px; margin:8px; }
+</style>
+</head>
+<body>
+<img id="p" src="https://raw.githubusercontent.com/blfuller12345-collab/w5blf-qrz/qrz/prop.png" alt="W5BLF 2m propagation">
+<p>Refreshes by itself every 5 minutes &middot; <span id="t"></span></p>
+<script>
+var URL = 'https://raw.githubusercontent.com/blfuller12345-collab/w5blf-qrz/qrz/prop.png';
+function refresh() {
+  var img = new Image();
+  img.onload = function () {
+    document.getElementById('p').src = img.src;
+    document.getElementById('t').textContent = 'last checked ' + new Date().toLocaleTimeString();
+  };
+  img.src = URL + '?t=' + Date.now();
+}
+refresh();
+setInterval(refresh, 5 * 60 * 1000);
+</script>
+</body>
+</html>
